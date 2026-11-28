@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "member": "automation-qa",
+  "cycle": "new-full-test-cycle",
+  "branch": "feature/new-full-test-cycle",
+  "subject": "main @ 12489ff (branch head under test: 9745767, only docs/test-runner added)",
+  "environment": {
+    "host": "Windows 11, Git Bash (MSYS2), no compilers, no GPU, Docker Desktop 29.0.1",
+    "container": "python:3.11-slim, Linux x86-64, CPython 3.11, pinned wheels from tools/requirements.txt (--require-hashes) plus gguf-py from the pinned submodule",
+    "clone": "plain clone outside the checkout (worktree .git does not resolve inside Linux), submodule third_party/llama.cpp at pinned gitlink db1f382bb25f9cc481893105dbead09c86a52f01",
+    "network": "clone/submodule fetch and pip only; no services, no ports, port 4646 unused",
+    "python_env": "PYTHONDONTWRITEBYTECODE=1 on every run"
+  },
+  "cases": [
+    {
+      "id": "AU-01",
+      "requirement": "RQ-4.1",
+      "title": "One-command reproducible suite runner for the container",
+      "status": "passed",
+      "evidence": {
+        "files": [
+          "docs/test-runner/automation-qa-container-suites.sh",
+          "docs/test-runner/automation-qa-run-suites.py",
+          "docs/test-runner/automation-qa-suite-result.py"
+        ],
+        "command": "bash docs/test-runner/automation-qa-container-suites.sh --out <dir outside checkout> [--no-clone] [--repeat N] [--suite file]",
+        "behaviour": [
+          "fresh plain clone outside the checkout, then submodule update and equality check against HEAD's gitlink",
+          "one --rm python:3.11-slim run installing git, pinned wheels (--require-hashes --no-deps) and gguf-py",
+          "each tools/test_*.py suite in its own unittest process (import error or crash cannot hide another suite)",
+          "per-suite JSON plus one verbose unittest log per suite run outside the checkout",
+          "post-run check that the clone is still clean; exit status = number of non-passing suite runs"
+        ],
+        "suites_discovered": 13,
+        "validated_runs": ["au-out/run1 (with clone)", "au-out/run2 (--no-clone)", "au-out/run3 (--no-clone)"],
+        "clone_clean_after_each_run": true
+      }
+    },
+    {
+      "id": "AU-02",
+      "requirement": "RQ-4.1 / RQ-4.3",
+      "title": "Full-suite baseline: 3 complete container runs, no flake delta, comparison with the prior host-only cycle",
+      "status": "passed",
+      "evidence": {
+        "runs": [
+          {"name": "run1", "suites": 13, "tests": 100, "passed": 99, "notPassed": 1, "skipped": 0, "nonPassingSuiteRuns": 1},
+          {"name": "run2", "suites": 13, "tests": 100, "passed": 99, "notPassed": 1, "skipped": 0, "nonPassingSuiteRuns": 1},
+          {"name": "run3", "suites": 13, "tests": 100, "passed": 99, "notPassed": 1, "skipped": 0, "nonPassingSuiteRuns": 1}
+        ],
+        "flake_delta": "none: identical per-suite outcomes (tests/passed/notPassed/exit code) in all 3 runs",
+        "only_non_pass": {
+          "test": "test_polystrata_names.Names.test_nothing_is_left_to_rename",
+          "outcome": "failed",
+          "files_reported": ["PLAN.md", "README.md", "SPEC.md", "UPSTREAM.md", "docs/DEEPSEEK41.md", "docs/HY4.md", "docs/MEMORY_LAYOUT.md", "docs/MODEL-FILES.md", "tools/dsv41/pack_gguf.py"],
+          "issue": 5,
+          "classification": "known open defect, reproduced unchanged on main; not fixed by the team"
+        },
+        "suite_table": [
+          {"suite": "test_bench_eviction.py", "tests": 14, "passed": 14, "notPassed": 0},
+          {"suite": "test_check_isa_guard.py", "tests": 9, "passed": 9, "notPassed": 0},
+          {"suite": "test_draft_vocab.py", "tests": 4, "passed": 4, "notPassed": 0},
+          {"suite": "test_glm_draft_fetch.py", "tests": 10, "passed": 10, "notPassed": 0},
+          {"suite": "test_iq_pack.py", "tests": 24, "passed": 24, "notPassed": 0},
+          {"suite": "test_make_profile.py", "tests": 7, "passed": 7, "notPassed": 0},
+          {"suite": "test_make_profile_mix.py", "tests": 2, "passed": 2, "notPassed": 0},
+          {"suite": "test_polystrata_names.py", "tests": 2, "passed": 1, "notPassed": 1},
+          {"suite": "test_qualify_inkling.py", "tests": 4, "passed": 4, "notPassed": 0},
+          {"suite": "test_redrock.py", "tests": 11, "passed": 11, "notPassed": 0},
+          {"suite": "test_source_nul_bytes.py", "tests": 2, "passed": 2, "notPassed": 0},
+          {"suite": "test_strata_inspect.py", "tests": 6, "passed": 6, "notPassed": 0},
+          {"suite": "test_tokenizer_plain_spans.py", "tests": 5, "passed": 5, "notPassed": 0}
+        ],
+        "comparison_with_prior_cycle": {
+          "prior": "feature/full-test-cycle, Windows host only: 13 suites, 70 tests, 59 passed, 11 non-passing tests (3 failed + 8 errors), 0 skipped",
+          "now": "container: 13 suites, 100 tests, 99 passed, 1 non-passing test (1 failed), 0 skipped",
+          "delta": "+30 tests executed, 10 fewer non-passing tests",
+          "explanation": "the Linux container removes the platform gate and POSIX gaps (test_redrock.py 5->11 passed, test_qualify_inkling.py 3->4 passed) and provides the pinned wheels, which unlock parameterised tests (test_iq_pack.py 1->24, test_tokenizer_plain_spans.py 1->5, test_draft_vocab.py 1->4)",
+          "note": "the plan's '12 non-passes' for the prior cycle counts unittest failure entries; test_redrock.py produced 3 entries for 2 failing tests, so 11 distinct non-passing tests is the correct count"
+        }
+      }
+    },
+    {
+      "id": "AU-03",
+      "requirement": "RQ-4.1 / RQ-4.3",
+      "title": "docs/test-environment.md reproducibility: fresh clone + recipe exactly as written",
+      "status": "passed",
+      "evidence": {
+        "clone": "C:/Users/herbe/AppData/Local/Temp/opencode/redrock-qamanager-repro-clone (fresh, created for this case)",
+        "submodule": "db1f382bb25f9cc481893105dbead09c86a52f01 (pinned gitlink)",
+        "command": "the docker run block from docs/test-environment.md verbatim (python:3.11-slim, apt git, git identity, pinned wheels --require-hashes, gguf-py, PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tools -p 'test_*.py')",
+        "result": "Ran 100 tests in 30.979s, FAILED (failures=1)",
+        "same_failure": "test_polystrata_names.Names.test_nothing_is_left_to_rename (issue #5)",
+        "recorded_baseline": "100 tests, 99 passed, 1 failed (test_nothing_is_left_to_rename)",
+        "matches_baseline": true,
+        "clone_clean_after": true,
+        "log": "C:/Users/herbe/AppData/Local/Temp/opencode/au-out/au03/recipe.log"
+      }
+    }
+  ],
+  "counts": {"planned": 3, "done": 3, "passed": 3, "failed": 0, "blocked": 0, "out_of_scope": 0},
+  "new_issues": [],
+  "carried_issues_retested": [{"number": 5, "verdict": "open, reproduces identically in all container runs"}],
+  "artifacts_outside_checkout": {
+    "run1": "C:/Users/herbe/AppData/Local/Temp/opencode/au-out/run1/{suites.json,logs/}",
+    "run2": "C:/Users/herbe/AppData/Local/Temp/opencode/au-out/run2/{suites.json,logs/}",
+    "run3": "C:/Users/herbe/AppData/Local/Temp/opencode/au-out/run3/{suites.json,logs/}",
+    "au03": "C:/Users/herbe/AppData/Local/Temp/opencode/au-out/au03/recipe.log"
+  }
+}
