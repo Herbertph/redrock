@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "member": "api-qa",
+  "cycle": "new-full-test-cycle",
+  "branch": "feature/new-full-test-cycle",
+  "subject": "main @ 12489ff",
+  "environment": {
+    "host": "Windows 11, Git Bash, no toolchains, no GPU",
+    "container": "python:3.11-slim via Docker Desktop 29.0.1",
+    "clone": "C:/Users/herbe/AppData/Local/Temp/opencode/redrock-api-qa-clone mounted at /workspace",
+    "network": "none (container-local 127.0.0.1 ephemeral only)",
+    "ports": "none opened on the host"
+  },
+  "cases": [
+    {
+      "id": "A-01",
+      "requirement": "RQ-3.1",
+      "title": "Protocol documentation completeness (retest of issue #3)",
+      "status": "failed",
+      "issue": 3,
+      "evidence": {
+        "document": "docs/BACKENDS.md",
+        "document_lines": 2009,
+        "verb_counts": {
+          "GEN": 1, "GENI": 1, "T": 1, "DONE": 1,
+          "BGEN": 0, "BSTOP": 0, "BYIELD": 0, "STOP": 0, "QUIT": 0,
+          "SAVE": 0, "RESTORE": 0, "INFO": 0, "READY": 0, "PP": 0,
+          "RESUME": 0, "REUSED": 0, "ERR": 0, "FATAL": 0, "VRAM_command": 0
+        },
+        "verbs_expected": 19,
+        "verbs_documented": 4,
+        "error_or_cancel_mentions": 0,
+        "plan_md_pointer": 0,
+        "citation_lines": ["README.md:72,74", "frontend/engine.hpp:4,56-67,111-113,148,178,196,219-225,358-361",
+                            "frontend/tests/fake-engine.py:2-13", "UPSTREAM.md:64,137", "PLAN.md:21-31"]
+      }
+    },
+    {
+      "id": "A-02",
+      "requirement": "RQ-3.2",
+      "title": "Inherited dead-surface audit (retest of issue #4)",
+      "status": "failed",
+      "issue": 4,
+      "evidence": {
+        "absent_paths": ["setup.sh", "setup.py", "START-HERE.bat", "polystrata.py", "serve"],
+        "api_routes_in_frontend": 0,
+        "dead_reference_counts": {
+          "setup.sh": 8, "setup.py": 4, "START-HERE.bat": 1,
+          "polystrata.py": 5, "/api/models": 4, "serve/models.py": 1
+        },
+        "dead_references_total": 23,
+        "inherited_notice_mentions": 0
+      }
+    },
+    {
+      "id": "A-03",
+      "requirement": "RQ-3.3",
+      "title": "Serving-boundary cross-check",
+      "status": "passed",
+      "evidence": {
+        "engines_not_llama_server": "docs/BACKENDS.md:123-137 and frontend/engine.hpp consistent",
+        "wrapper_frontend_flag": "tools/redrock.py:88 STRATA_FRONTEND=OFF (CMakeLists.txt:2269 default ON)",
+        "wrapper_package": "tools/redrock.py:145-175 copies engine (+libstrata_kq.so for CUDA), licenses, README/UPSTREAM only",
+        "backends_retained": "docs/BACKENDS.md present; linked from README.md:72 and UPSTREAM.md:64,137",
+        "qualify_inkling_scope": "no acquisition; localhost only; verdict functional_probe_passed_not_numerically_qualified",
+        "residual_note": "README.md:72 misdescribes docs/BACKENDS.md contents; tracked under issue #3"
+      }
+    },
+    {
+      "id": "A-04",
+      "requirement": "RQ-3.3 / RQ-6.1",
+      "title": "tools/qualify_inkling.py offline contract",
+      "status": "passed",
+      "evidence": {
+        "help_exit": 0,
+        "no_args_exit": 2,
+        "attended_omitted_exit": 2,
+        "missing_candidate_metadata_exit": 1,
+        "incomplete_marker_exit": 1,
+        "unit_suite": "Ran 4 tests, OK",
+        "unit_suite_command": "python -m unittest discover -s tools -p test_qualify_inkling.py -v",
+        "network_destinations": ["http://127.0.0.1:<ephemeral>"],
+        "clone_git_status_after": "clean"
+      }
+    },
+    {
+      "id": "A-05",
+      "requirement": "RQ-6.1",
+      "title": "Runtime token-protocol execution against a real engine",
+      "status": "out_of_scope",
+      "evidence": {
+        "reason": "requires Linux x86-64 with ROCm or CUDA toolchain and an R9700-class GPU; no GPU access in Docker on this Windows host"
+      }
+    }
+  ],
+  "counts": {"planned": 5, "done": 5, "passed": 2, "failed": 2, "blocked": 0, "out_of_scope": 1},
+  "new_issues": [],
+  "carried_issues_retested": [{"number": 3, "verdict": "open, reproduces"}, {"number": 4, "verdict": "open, reproduces"}]
+}
