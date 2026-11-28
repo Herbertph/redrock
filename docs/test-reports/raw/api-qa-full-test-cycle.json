@@ -1,0 +1,107 @@
+{
+  "member": "api-qa",
+  "cycle": "full-test-cycle",
+  "branch": "feature/full-test-cycle",
+  "commit_under_test": "42e5f5c",
+  "date": "2026-11-28",
+  "host": "Windows 11 / Git Bash / Python 3.12.10, no C/C++ toolchain, no GPU toolkit",
+  "environment_reference": "docs/test-environment.md",
+  "services_started": [],
+  "planned": 4,
+  "done": 4,
+  "passed": 2,
+  "failed": 1,
+  "blocked": 1,
+  "cases": [
+    {
+      "id": "A-01",
+      "title": "Protocol verbs in docs/BACKENDS.md vs PLAN.md section 1",
+      "verdict": "failed",
+      "defect": "DEF-01",
+      "expected_tokens": ["GEN", "BGEN", "STOP", "QUIT", "SAVE", "RESTORE", "VRAM", "T", "PP", "DONE", "ERR", "FATAL"],
+      "plan_md_tokens_present": ["GEN", "GENI", "BGEN", "BSTOP", "BYIELD", "STOP", "QUIT", "SAVE", "RESTORE", "VRAM", "INFO", "READY", "T", "PP", "RESUME", "REUSED", "DONE", "ERR", "FATAL"],
+      "backends_md_tokens_present": ["GEN", "GENI", "T", "DONE"],
+      "backends_md_tokens_missing": ["BGEN", "STOP", "QUIT", "SAVE", "RESTORE", "VRAM", "PP", "ERR", "FATAL"],
+      "matched_of_expected": "3/12",
+      "backends_md_protocol_section": "lines 123-137",
+      "evidence": [
+        "README.md:72 claims docs/BACKENDS.md describes READY, GEN, T, DONE, errors and cancellation",
+        "frontend/engine.hpp:4 cites docs/BACKENDS.md for PP, RESUME, DONE, ERR, STOP, QUIT",
+        "frontend/engine.hpp:135 requires READY before any request",
+        "frontend/engine.hpp:177 sends STOP to cancel",
+        "frontend/engine.hpp:225 sends QUIT to end the child"
+      ]
+    },
+    {
+      "id": "A-02",
+      "title": "Documented verbs present in frontend/engine.hpp and engine source",
+      "verdict": "passed",
+      "documented_tokens": ["GEN", "GENI", "T", "DONE"],
+      "found": {
+        "GEN": ["frontend/engine.hpp:3", "frontend/engine.hpp:160-173", "src/poly/main.cpp:794", "src/program/generate.cpp:11333"],
+        "GENI": ["frontend/engine.hpp:160", "src/poly/main.cpp:544", "src/poly/main.cpp:746", "src/program/generate.cpp:10557"],
+        "T": ["frontend/engine.hpp:348", "src/poly/main.cpp:846", "src/program/generate.cpp:14054"],
+        "DONE": ["frontend/engine.hpp:351", "src/poly/main.cpp:881", "src/program/generate.cpp:14620"]
+      },
+      "absent_by_design": {
+        "BGEN/BSTOP/BYIELD": "PLAN.md section 3 line 90 drops batch slots in v1; engines keep them (src/poly/main.cpp:687-746)",
+        "SAVE/RESTORE": "PLAN.md section 3 line 92 drops sessions in v1; present only in src/program/generate.cpp:11387-11397, not in strata-poly"
+      }
+    },
+    {
+      "id": "A-03",
+      "title": "Headless adapter registers documented OpenAI-style routes",
+      "verdict": "passed",
+      "routes": [
+        {"path": "/health", "method": "GET", "source": "frontend/strata_context.cpp:1722"},
+        {"path": "/v1/models", "method": "GET", "source": "frontend/strata_context.cpp:1726"},
+        {"path": "/v1/chat/completions", "method": "POST", "source": "frontend/strata_context.cpp:1731"}
+      ],
+      "observation": "docs/BACKENDS.md:271-276 documents GET /api/models and POST /api/models/load|unload; no /api/ route exists in frontend/ (see DEF-02)"
+    },
+    {
+      "id": "A-04",
+      "title": "Attempt runtime protocol execution on this host",
+      "verdict": "blocked",
+      "blocker": "platform",
+      "attempts": [
+        {"step": "toolchain probe", "result": "cmake, make, g++, clang++, nvcc, hipcc, cc all absent; 'bash: cmake: command not found'"},
+        {"step": "artifact probe", "result": "no build/ directory; no strata, strata-poly or unbiased-strata executable outside third_party/"},
+        {"step": "supported entry point", "result": "python3 tools/redrock.py build --engine strata-poly --backend hip --arch gfx1201 --candidate <tmp outside checkout> -> 'redrock: This bootstrap supports Linux x86-64 build recipes only.' exit 1, candidate directory not created"},
+        {"step": "model input probe", "result": "no qualified model file; only vocab-only GGUFs under third_party/llama.cpp/models/ and data/experimental-speed-projection/"},
+        {"step": "supplementary fixture probe (not product evidence)", "result": "frontend/tests/fake-engine.py answered INFO/READY, emitted RESUME and PP for 'GEN 2 5,6', then aborted at select.select([sys.stdin]) (fake-engine.py:52) before T/DONE; QUIT alone exits 0"}
+      ],
+      "needs": "Linux x86-64 host with CMake 3.24+, CUDA or ROCm toolkit and the pinned model inputs",
+      "nothing_faked": true
+    }
+  ],
+  "defects": [
+    {
+      "id": "DEF-01",
+      "case": "A-01",
+      "title": "docs/BACKENDS.md does not document the engine protocol it is cited for",
+      "severity": "medium",
+      "kind": "documentation",
+      "issue": null,
+      "filing_blocked": "Herbertph/redrock has GitHub issues disabled (gh api repos/Herbertph/redrock --jq .has_issues -> false)",
+      "draft_issue_body": "docs/test-reports/api-qa-full-test-cycle.md#def-01"
+    },
+    {
+      "id": "DEF-02",
+      "case": "A-03",
+      "title": "docs/BACKENDS.md documents setup.sh, polystrata.py and /api/models routes absent from this distribution",
+      "severity": "medium",
+      "kind": "documentation",
+      "issue": null,
+      "filing_blocked": "Herbertph/redrock has GitHub issues disabled",
+      "draft_issue_body": "docs/test-reports/api-qa-full-test-cycle.md#def-02"
+    }
+  ],
+  "blockers_for_owner": [
+    "GitHub issues are disabled on Herbertph/redrock; DEF-01 and DEF-02 could not be filed as issues. Herbert: enable issues or name the tracker to use."
+  ],
+  "observations": [
+    "frontend/tests/fake-engine.py cannot complete a request on Windows (select on a text stdin, fake-engine.py:52); Linux-only fixture, flagged to automation-qa",
+    "PLAN.md section 3 line 92 says the engine keeps SAVE/RESTORE; true for strata (src/program/generate.cpp:11387) but not for strata-poly"
+  ]
+}
