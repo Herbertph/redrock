@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "member": "functional-qa",
+  "cycle": "new-full-test-cycle",
+  "branch": "feature/new-full-test-cycle",
+  "subject": "main @ 12489ff (wrapper tools/redrock.py blob 362ddcd2e9ec4954a3b2ffad1399a7b18e9d1a52)",
+  "tested_tip": "9745767 (branch tip at clone time; product code identical to main @ 12489ff)",
+  "environment": {
+    "host": "Windows 11, Git Bash, Python 3.12.10, no toolchains, no GPU",
+    "container": "python:3.11-slim via Docker Desktop 29.0.1 (Linux x86_64, Python 3.11.18)",
+    "clone": "C:/Users/herbe/AppData/Local/Temp/opencode/fqa-clone mounted at /workspace (core.autocrlf=false)",
+    "container_packages": "git; cmake 3.31.6 from F-03.3 onward",
+    "network": "on for prepare/clone only; check verified once with --network none",
+    "ports": "none opened; no services started"
+  },
+  "cases": [
+    {
+      "id": "F-01",
+      "requirement": "RQ-1.1, RQ-1.2",
+      "title": "prepare initializes the pinned submodule and refuses every non-clean state",
+      "status": "passed",
+      "subchecks": {
+        "F-01.1 clean prepare pins db1f382bb25f9cc481893105dbead09c86a52f01": "passed",
+        "F-01.2 nonempty dependency dir refused, content preserved": "passed",
+        "F-01.3 other revision refused (prepare and check)": "passed",
+        "F-01.4 local changes in submodule refused": "passed",
+        "F-01.5 local changes in root refused": "passed",
+        "F-01.6 --remote rejected (argparse exit 2)": "passed",
+        "F-01.7 lock vs gitlink mismatch refused by check/prepare/build": "passed",
+        "F-01.8 prepare on prepared tree is a no-op (no fetch, HEAD unchanged)": "passed"
+      },
+      "evidence": {
+        "submodule_head": "db1f382bb25f9cc481893105dbead09c86a52f01",
+        "head_gitlink": "db1f382bb25f9cc481893105dbead09c86a52f01",
+        "lock_commit": "db1f382bb25f9cc481893105dbead09c86a52f01",
+        "messages": [
+          "Dependency directory is nonempty; preserve it before initializing the pinned submodule.",
+          "Dependency revision mismatch; preserve local work and check out the locked commit explicitly.",
+          "Dependency lock differs from HEAD's gitlink; review and commit the pins together.",
+          "Source is not clean: /workspace. Commit changes and move generated files outside the checkout.",
+          "redrock.py: error: unrecognized arguments: --remote"
+        ]
+      }
+    },
+    {
+      "id": "F-02",
+      "requirement": "RQ-1.3",
+      "title": "check gate: explicit failure before prepare, offline pass after, idempotent",
+      "status": "passed",
+      "subchecks": {
+        "F-02.1 check before prepare exits 1 with explicit instruction": "passed",
+        "F-02.2 check after prepare exits 0": "passed",
+        "F-02.3 two runs byte-identical": "passed",
+        "F-02.4 check and prepare pass with --network none": "passed",
+        "F-02.5 JSON shape and pinned commits": "passed"
+      },
+      "evidence": {
+        "pre_prepare_exit": 1,
+        "pre_prepare_message": "Dependency is missing; run python3 tools/redrock.py prepare explicitly (network required).",
+        "post_prepare_exit": 0,
+        "idempotent_cmp": "identical",
+        "network_none_check_exit": 0,
+        "network_none_proof": "no ip tool, no DNS resolution for github.com",
+        "sources": {
+          "unbiased_strata": "9f75192287c2abf88c77da3b4b6f54ccee01db83",
+          "llama_cpp": "db1f382bb25f9cc481893105dbead09c86a52f01",
+          "rdna4_comparison": "e128da05bb493796a51cab0c30aa331ba6648db1",
+          "rocr_r9700": "f999715d0b28afdb4e9c3eb31317ff7789be54c9",
+          "inkling_hip_slice": "53885cef8faf0d3b3f7e28c0b1537a056c1f3ecf"
+        }
+      }
+    },
+    {
+      "id": "F-03",
+      "requirement": "RQ-2.4",
+      "title": "build gates: host platform gate, missing-tool failures, INCOMPLETE semantics, no acquisition",
+      "status": "passed",
+      "subchecks": {
+        "F-03.1 host platform gate, no candidate created": "passed",
+        "F-03.2 platform gate precedes arch/candidate/env validation": "passed",
+        "F-03.3 missing cmake -> clean explicit failure, no candidate": "passed",
+        "F-03.4 missing c++ / clang++ / nvcc / explicit gpu-compiler -> no candidate": "passed",
+        "F-03.5 configure failure retains INCOMPLETE, no runtime, no build.json": "passed",
+        "F-03.6 retry on existing candidate path refused": "passed",
+        "F-03.7 no dependency acquisition, source identity unchanged": "passed"
+      },
+      "evidence": {
+        "host_platform_message": "This bootstrap supports Linux x86-64 build recipes only.",
+        "host_candidate_created": false,
+        "missing_tool_messages": [
+          "Required tool 'cmake' is missing. Provision it explicitly; Redrock installs nothing.",
+          "Required tool 'c++' is missing. Provision it explicitly; Redrock installs nothing.",
+          "Required tool 'clang++' is missing. Provision it explicitly; Redrock installs nothing.",
+          "Required tool 'nvcc' is missing. Provision it explicitly; Redrock installs nothing.",
+          "Required tool '/opt/rocm/llvm/bin/clang++' is missing. Provision it explicitly; Redrock installs nothing."
+        ],
+        "incomplete_stderr": "Candidate is incomplete and retained at /tmp/cand-b5; choose a new path for a retry.",
+        "incomplete_candidate_root": ["INCOMPLETE", "build"],
+        "incomplete_marker_text": "Not an installation: configure/build/package must complete successfully.",
+        "runtime_dir_created": false,
+        "build_json_created": false,
+        "fetch_deps_dirs": 0,
+        "submodule_head_after_failures": "db1f382bb25f9cc481893105dbead09c86a52f01",
+        "worktree_status_after_failures": "clean"
+      }
+    },
+    {
+      "id": "F-04",
+      "requirement": "RQ-2.1, RQ-2.2, RQ-2.3",
+      "title": "build argument validation refuses before any candidate is created",
+      "status": "passed",
+      "subchecks": {
+        "F-04.1 hip gfx900 refused": "passed",
+        "F-04.2 cuda 80 refused": "passed",
+        "F-04.3 strata-ik2 + cuda 86 refused": "passed",
+        "F-04.4 strata-ik2 + hip gfx1101 refused": "passed",
+        "F-04.5 invalid engine and missing required arguments (argparse exit 2)": "passed",
+        "F-04.6 jobs 0 and -3 refused": "passed",
+        "F-04.7 candidate inside checkout / containing checkout refused": "passed",
+        "F-04.8 existing candidate path refused, content untouched": "passed",
+        "F-04.9 ambient CMAKE_*/CXXFLAGS/CC/CXX/NVCC_* refused": "passed"
+      },
+      "evidence": {
+        "exit_codes": {"argument_refusals": 1, "argparse_refusals": 2},
+        "messages": [
+          "Architecture 'gfx900' is not a Redrock hip target; choose ('gfx1201', 'gfx1101').",
+          "Architecture '80' is not a Redrock cuda target; choose ('86',).",
+          "strata-ik2 candidates currently require HIP and gfx1201 (one R9700).",
+          "--jobs must be positive.",
+          "Candidate must be outside the source checkout and must not contain it.",
+          "Candidate already exists; choose a new path. Existing installations are never replaced.",
+          "Unset ambient build overrides: CMAKE_BUILD_TYPE. Select compilers with --cc, --cxx and --gpu-compiler.",
+          "Unset ambient build overrides: CXXFLAGS. Select compilers with --cc, --cxx and --gpu-compiler.",
+          "Unset ambient build overrides: CC, CXX, NVCC_ARCH. Select compilers with --cc, --cxx and --gpu-compiler."
+        ],
+        "candidates_created_by_refusals": 0
+      }
+    },
+    {
+      "id": "F-05",
+      "requirement": "RQ-1.4",
+      "title": "strict-source gates make check and build refuse",
+      "status": "passed",
+      "subchecks": {
+        "F-05.1 untracked file refused by check and build, no candidate": "passed",
+        "F-05.2 modified tracked source refused by build, no candidate": "passed",
+        "F-05.3 ignored file refused by check": "passed",
+        "F-05.4 clean state restored, check exits 0": "passed"
+      },
+      "evidence": {
+        "message": "Source is not clean: /workspace. Commit changes and move generated files outside the checkout.",
+        "candidates_created_by_refusals": 0,
+        "final_check_exit": 0,
+        "final_worktree_status": "clean"
+      }
+    },
+    {
+      "id": "F-06",
+      "requirement": "RQ-6.1",
+      "title": "Runtime candidate qualification",
+      "status": "outOfScope",
+      "reason": "Requires a Linux x86-64 machine with a ROCm (HIP) or CUDA toolkit and an R9700-class (gfx1201) GPU plus model/pack inputs; Docker on this Windows host cannot provide that.",
+      "hardware_needed": "Linux x86-64 host with R9700-class AMD GPU and matching ROCm/CUDA toolkit"
+    }
+  ],
+  "defects_filed": [],
+  "totals": {
+    "planned": 6,
+    "executed": 5,
+    "passed": 5,
+    "failed": 0,
+    "blocked": 0,
+    "outOfScope": 1
+  }
+}

@@ -81,3 +81,21 @@ Notes on the recipe:
 - If you start anything (unlikely), record its PID/`docker` names here and stop it when done.
 - Machine results: `docs/test-reports/raw/<member>-new-full-test-cycle.json`; progress counters:
   `docs/test-reports/progress/<member>.json`.
+
+## functional-qa note (2026-11-28): LF clone for wrapper gate runs
+
+The wrapper's `check`/`build` refuse any dirty tree, so the mounted clone must be LF:
+
+```sh
+git -c core.autocrlf=false clone -q --no-hardlinks <checkout-path> "$CLONE"
+git -C "$CLONE" config core.autocrlf false && git -C "$CLONE" config core.eol lf
+```
+
+The host default is `core.autocrlf=true`; without this the Linux container sees every file as
+modified and every strict-source gate fails spuriously. Run the container with `-i` when feeding the
+script over stdin (`docker run --rm -i … bash -s < script.sh`), otherwise it produces no output.
+
+Functional-qa used its own clone `C:/Users/herbe/AppData/Local/Temp/opencode/fqa-clone` (still
+present, prepared at `db1f382…`, clean). No host additions, no ports, nothing left running. A local
+image `fqa-py-git` (`python:3.11-slim` + git) exists for `--network none` runs; it is only a cache
+layer, safe to remove.
