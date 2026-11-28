@@ -1,6 +1,6 @@
 # Test report — full test cycle (2026-11-28)
 
-Cycle: `full-test-cycle` · Branch: `feature/full-test-cycle` (pushed, unmerged; PRs #1 open)
+Cycle: `full-test-cycle` · Branch: `feature/full-test-cycle` (pushed, unmerged; PR #2 stacked on PR #1)
 Subject: Redrock `main` @ `12489ff` (wrapper/gates tested at QA branch heads `7d96c9b`/`38730bf`)
 Plan: `docs/test-plan.md` · Requirements: `docs/test-requirements.md` · Environment: `docs/test-environment.md`
 
@@ -20,8 +20,8 @@ misdescribes both the token protocol and the shipped surface.
 2. **Two documentation defects mislead integrators** (DEF-01, DEF-02 below) — README invites direct
    token-protocol integration via a page that cannot support it.
 3. **One broken test on `main`** (D1) fails on a clean checkout.
-4. **No defect could be filed**: GitHub issues are disabled on `Herbertph/redrock` (API 410). All
-   defect drafts are preserved in the members' reports and need issues enabled to be filed.
+4. ~~**No defect could be filed**~~ — **resolved after delivery**: issues were enabled on
+   `Herbertph/redrock` and the three drafts were filed as #3 (DEF-01), #4 (DEF-02) and #5 (D1).
 
 ## Totals
 
@@ -61,7 +61,7 @@ is missing; `prepare` initializes `third_party/llama.cpp` at exactly the pinned 
 files; `check` after prepare passes offline, twice, byte-identical (idempotent); `build` refuses
 this platform before creating anything.
 
-## Defects found (none fileable — issues are disabled on the repository)
+## Defects found (filed after delivery as issues #3, #4, #5)
 
 | ID | Where | Severity | Summary | Draft |
 | --- | --- | --- | --- | --- |
@@ -95,8 +95,8 @@ corrected by functional-qa in `38730bf`; my environment-doc exit-code probe erro
 
 ## Action items for the client
 
-1. Enable GitHub issues on `Herbertph/redrock` (Settings → General → Features → Issues) so DEF-01,
-   DEF-02 and D1 can be filed; drafts are ready in the members' reports.
+1. ~~Enable GitHub issues on `Herbertph/redrock`~~ — **done**: issues enabled; DEF-01 → #3,
+   DEF-02 → #4, D1 → #5.
 2. Fix `docs/BACKENDS.md`: either restore the full protocol reference or point at `PLAN.md` §1 and
    mark the retired surface as inherited upstream documentation.
 3. Fix or retire `test_polystrata_names.py::test_nothing_is_left_to_rename` (D1) so the documented
