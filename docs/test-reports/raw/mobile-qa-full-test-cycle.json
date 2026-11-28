@@ -1,0 +1,106 @@
+{
+  "member": "mobile-qa",
+  "cycle": "full-test-cycle",
+  "date": "2026-11-28",
+  "branch": "feature/full-test-cycle",
+  "subject_commit": "12489ff",
+  "verdict": "out of scope: no UI or mobile surface ships in this distribution",
+  "totals": {
+    "planned": 4,
+    "done": 4,
+    "passed": 3,
+    "failed": 0,
+    "blocked": 1
+  },
+  "cases": [
+    {
+      "id": "M-01",
+      "title": "UI/mobile surface inventory",
+      "status": "passed",
+      "expected": "no web app, no mobile app target, no packaging wrapper",
+      "actual": "1376 tracked files; 2 UI-like files (sycl/serve/web/switcher.css, switcher.js); 0 manifest/service-worker/favicon/apk/ipa/appx files; 0 WIN32/MACOSX_BUNDLE/EMSCRIPTEN executable targets",
+      "evidence": [
+        "git ls-files | wc -l -> 1376",
+        "git ls-files | grep -Eic '\\.(html|htm|css|js|jsx|ts|tsx|vue|svelte|dart|kt|swift|plist|ico)$' -> 2",
+        "git ls-files | grep -Eic '(^|/)(android|ios|web|pwa|electron|tauri|capacitor)(/|$)' -> 2 (the same two files)",
+        "git ls-files | grep -Eic 'manifest\\.json|manifest\\.webmanifest|service-worker|favicon|\\.apk$|\\.ipa$|\\.appx$' -> 0",
+        "grep -cE 'add_executable\\([^)]*WIN32|MACOSX_BUNDLE|EMSCRIPTEN' CMakeLists.txt -> 0"
+      ],
+      "references": ["README.md:7", "README.md:74"]
+    },
+    {
+      "id": "M-02",
+      "title": "Embedded UI asset table is empty and UI targets are off",
+      "status": "passed",
+      "expected": "std::array<llama_ui_asset, 0>, find_asset always misses, LLAMA_BUILD_UI / LLAMA_USE_PREBUILT_UI forced off",
+      "actual": "empty asset table and null asset lookup confirmed; UI build options forced OFF",
+      "evidence": [
+        "frontend/ui_stub/ui.h:19 -> const std::array<llama_ui_asset, 0> & llama_ui_get_assets();",
+        "frontend/ui_stub/ui.cpp:6 -> llama_ui_find_asset returns nullptr",
+        "frontend/ui_stub/ui.cpp:9-13 -> empty static array",
+        "CMakeLists.txt:2273-2274 -> LLAMA_BUILD_UI, LLAMA_USE_PREBUILT_UI, LLAMA_BUILD_APP, LLAMA_BUILD_SERVER forced OFF",
+        "CMakeLists.txt:2283-2286 -> comment: the fork ships no UI; frontend/ui_stub supplies the empty table"
+      ]
+    },
+    {
+      "id": "M-03",
+      "title": "Headless adapter serves JSON routes only",
+      "status": "passed",
+      "expected": "no HTML in the fork's own sources; UI requests resolve against the empty asset table",
+      "actual": "no markup in frontend/, src/, include/; server-http.cpp asset lookups always miss; /health documented at frontend/main.cpp:183",
+      "evidence": [
+        "grep -rIl '<html|<!DOCTYPE|text/html' frontend src include -> 0 files",
+        "third_party/llama.cpp/tools/server/server-http.cpp:190,368,391,416 -> asset table use",
+        "frontend/main.cpp:183 -> /health answered 503 while the engine loads",
+        "frontend/main.cpp:216 -> listener on --host/--port with --api-key"
+      ]
+    },
+    {
+      "id": "M-04",
+      "title": "sycl/serve/web browser assets: static review + runtime attempt",
+      "status": "blocked",
+      "expected": "static a11y/responsive review plus a page rendered at 360 px and 1280 px",
+      "actual": "static review complete; page cannot be served: host script imports the removed serve/ package (ModuleNotFoundError: No module named 'serve'); no Intel GPU, Linux-only runtime",
+      "static_review": {
+        "positive": [
+          "switcher.js:9 select has aria-label 'Model on the GPU' and is wrapped in a <label> (switcher.js:5-6)",
+          "switcher.js:10 status line uses role='status' live region",
+          "switcher.css:6 visible focus outline on the select",
+          "switcher.css:7 responsive rule at max-width:640px narrows the control for phones",
+          "switcher.js:34 destructive model switch asks for confirmation; switcher.js:50-53 reports a 6-minute timeout; switcher.js:19 hides the menu when fewer than two models exist"
+        ],
+        "unverifiable": [
+          "contrast: colours come from custom properties (--st-ink, --st-surface-2, --st-focus, --st-r-md) defined by the removed upstream stylesheet",
+          "keyboard order, touch target size and layout: no page can be served or rendered on this host"
+        ]
+      },
+      "blocker": {
+        "tried": [
+          "PYTHONDONTWRITEBYTECODE=1 python3 sycl/serve/server_intel.py --help",
+          "python3 sycl/setup_intel.py --check"
+        ],
+        "message": "ModuleNotFoundError: No module named 'serve' (server_intel.py:32); ModuleNotFoundError: No module named 'setup' (setup_intel.py:35)",
+        "cause": "UPSTREAM.md 'Removed / Rule 2' records that serve/ (including its web UI) was replaced by the C++ front end",
+        "need": "run M-04 runtime half on Linux + Intel Arc with a served model; or drop sycl/serve/web from the tree"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "kind": "process",
+      "severity": "blocking for issue filing",
+      "summary": "GitHub issues are disabled on Herbertph/redrock ('gh issue list' -> repository has disabled issues), so no defect could be filed; draft issue for the sycl wrappers is in docs/test-reports/mobile-qa-full-test-cycle.md"
+    },
+    {
+      "kind": "product/documentation",
+      "severity": "low",
+      "summary": "docs/INTEL.md:9,70,407-418 documents sycl/setup_intel.py and sycl/serve/server_intel.py, but both import modules this tree removed; the only browser assets in the repo are therefore unreachable"
+    }
+  ],
+  "environment": {
+    "host": "Windows 11, Git Bash, Python 3.12.10 (python3)",
+    "services_started": [],
+    "pids": [],
+    "note": "nothing started, nothing to stop; reused the validated setup in docs/test-environment.md"
+  }
+}
