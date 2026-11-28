@@ -25,13 +25,16 @@ offline/local; no services are left running by this project (nothing to stop).
 ```sh
 # 1. Wrapper unit suite — RAN, completes in ~5 s, platform-conditional results (see plan F-01)
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p test_redrock.py -v
-#    11 tests: 4 ok, 4 ERROR + 3 FAIL — every failure is
+#    11 tests: 5 passed, 2 failed, 4 errors (failing subtests folded into their parent;
+#    raw unittest output shows 3 failure entries for 2 failing tests) — every non-pass is
 #    RuntimeError: This bootstrap supports Linux x86-64 build recipes only. (redrock.py:116)
 
 # 2. Offline gate before prepare — RAN, failed clean as documented (plan F-02)
 python3 tools/redrock.py check
 #    -> "redrock: Dependency is missing; run python3 tools/redrock.py prepare explicitly
-#        (network required)."  exit=0
+#        (network required)."  exit code 1
+#    (An earlier version of this file recorded exit=0: the probe captured the pipeline's
+#    `head` exit status instead of redrock.py's. Correction from functional-qa, F-02.)
 
 # 3. Submodule init at the pinned gitlink — RAN (plan F-03, outcome recorded below)
 python3 tools/redrock.py prepare

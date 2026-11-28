@@ -33,7 +33,7 @@ Owner `functional-qa`:
 | ID | Case | Expected |
 | --- | --- | --- |
 | F-01 | Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p test_redrock.py -v`; record every test outcome | Suite executes; build-path tests fail via the Linux-only platform gate on this host — outcomes match the platform boundary, not silent errors |
-| F-02 | `python3 tools/redrock.py check` on a checkout without the submodule | Clean explicit failure ("Dependency is missing; run prepare explicitly"), exit code 0, no files created/changed |
+| F-02 | `python3 tools/redrock.py check` on a checkout without the submodule | Clean explicit failure ("Dependency is missing; run prepare explicitly"), non-zero exit status, no files created/changed |
 | F-03 | `python3 tools/redrock.py prepare` then `check` again | Prepare initializes `third_party/llama.cpp` at the pinned gitlink; check passes identity/cleanliness gates offline |
 | F-04 | `python3 tools/redrock.py build --engine strata --backend hip --arch gfx1201 --candidate <tmp-outside-checkout>` | Fails fast with the Linux-only message; candidate directory not created; no writes inside the checkout |
 | F-05 | Compare the three pinned hashes quoted in `README.md` (engine baseline, llama.cpp, RDNA4 head) against `redrock.lock.json` | Hashes match exactly |
