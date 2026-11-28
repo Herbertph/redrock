@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "environment": "windows-host-offline (Git Bash, Python 3.12.10; no C/C++ toolchain, no GPU, no Docker; Linux/ROCm/CUDA targets unreachable)",
+  "recommendation": "GO WITH RESERVATIONS",
+  "totals": { "total": 21, "passed": 16, "failed": 3, "blocked": 2 },
+  "coveragePercent": 90,
+  "severity": { "critical": 0, "major": 2, "minor": 1 }
+}
