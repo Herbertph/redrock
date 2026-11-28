@@ -1,0 +1,152 @@
+{
+  "member": "functional-qa",
+  "cycle": "full-test-cycle",
+  "branch": "feature/full-test-cycle",
+  "commit_under_test": "42e5f5c667a852acf5a92575f3a1fa5ee263ed3e",
+  "date": "2026-11-28",
+  "host": "Windows 11 / Git Bash / Python 3.12.10, no C/C++ toolchain, no GPU toolkit",
+  "environment_reference": "docs/test-environment.md",
+  "services_started": [],
+  "planned": 6,
+  "done": 6,
+  "passed": 6,
+  "failed": 0,
+  "blocked": 0,
+  "cases": [
+    {
+      "id": "F-01",
+      "title": "Offline wrapper unit suite tools/test_redrock.py",
+      "verdict": "passed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p test_redrock.py -v",
+      "exit_status": 1,
+      "summary": "Ran 11 tests in 8.056s; FAILED (failures=3, errors=4); 4 ok",
+      "repeat_run": {
+        "summary": "Ran 11 tests in 9.398s; FAILED (failures=3, errors=4); 4 ok",
+        "outcomes_identical": true
+      },
+      "per_test": {
+        "ok": [
+          "test_dirty_dependency_and_lock_mismatch_fail_before_configuration",
+          "test_existing_installation_and_rollback_remain_untouched",
+          "test_missing_toolchain_never_acquires_or_creates_candidate",
+          "test_prepare_of_ready_source_is_offline_and_does_not_move_dependency"
+        ],
+        "error": [
+          {"test": "test_build_environment_is_controlled_and_recorded", "cause": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.", "source": "redrock.py:116"},
+          {"test": "test_candidate_contains_only_selected_engine_metadata_and_licenses", "cause": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.", "source": "redrock.py:116"},
+          {"test": "test_cuda_packages_its_matching_kquant_library_without_changing_target", "cause": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.", "source": "redrock.py:116"},
+          {"test": "test_inkling_candidate_selects_hip_engine_and_retains_maya_license", "cause": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.", "source": "redrock.py:116"}
+        ],
+        "fail": [
+          {"test": "test_configure_source_mutation_leaves_only_incomplete_candidate", "cause": "AssertionError: False is not true for (candidate / 'INCOMPLETE').exists()", "source": "test_redrock.py:222", "classification": "platform boundary consequence: the Linux-only gate at redrock.py:116 refuses before the candidate directory and its INCOMPLETE marker are created"},
+          {"test": "test_inkling_rejects_other_backend_or_architecture_before_creating_candidate (backend='cuda', arch='86')", "cause": "AssertionError: 'one R9700' does not match 'This bootstrap supports Linux x86-64 build recipes only.'", "source": "test_redrock.py:153", "classification": "platform boundary consequence: the gate preempts the backend/arch check"},
+          {"test": "test_inkling_rejects_other_backend_or_architecture_before_creating_candidate (backend='hip', arch='gfx1101')", "cause": "AssertionError: 'one R9700' does not match 'This bootstrap supports Linux x86-64 build recipes only.'", "source": "test_redrock.py:153", "classification": "platform boundary consequence: the gate preempts the backend/arch check"}
+        ]
+      },
+      "classification": "7 non-passing results, all traced to the single Linux-only gate at redrock.py:116; no silent error, no test-code error, no product defect on a supported host",
+      "artifacts_in_checkout": "none: no __pycache__ outside third_party/ and .git, and git status --porcelain --untracked-files=all --ignored showed only other members' documentation files",
+      "vacuous_pass_note": "On this host the 4 ok tests pass because build_candidate raises at the gate and creates no candidate; they do not exercise their named checks (dirty dependency, existing installation, missing toolchain, unsupported architecture). Their ok results are not evidence for those refusals on this host."
+    },
+    {
+      "id": "F-02",
+      "title": "check on a checkout without the submodule",
+      "verdict": "passed",
+      "setup": "detached worktree of HEAD 42e5f5c at C:\\Users\\herbe\\unflaky-projects\\candidates\\fqa-nodep; third_party/llama.cpp present but empty (no .git inside), so the shared checkout was not disturbed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/redrock.py check",
+      "exit_status": 1,
+      "stderr": "redrock: Dependency is missing; run python3 tools/redrock.py prepare explicitly (network required).",
+      "stdout": "",
+      "dependency_dir_after": "still empty (only . and ..) - nothing cloned or fetched",
+      "checkout_after": "git status --porcelain --untracked-files=all --ignored empty; no new file or directory",
+      "case_text_deviation": {
+        "plan_expectation": "docs/test-plan.md F-02 expects exit code 0",
+        "actual": "exit 1",
+        "judgement": "requirement R1.1 says the exit status reflects the outcome and the wrapper reports every refusal through parser.exit(1, ...) at redrock.py:200; exit 0 for a failed check would be the defect. Verdict measured against R1.1/R1.3. The plan text and docs/test-environment.md:35 (which records exit=0) are wrong and are reported to qa-manager, not filed as a product defect."
+      }
+    },
+    {
+      "id": "F-03",
+      "title": "prepare then check again on a prepared checkout",
+      "verdict": "passed",
+      "attempts": [
+        {
+          "where": "shared checkout C:\\Users\\herbe\\unflaky-projects\\redrock",
+          "result": "prepare and check both refused: 'redrock: Source is not clean: C:\\Users\\herbe\\unflaky-projects\\redrock', exit 1",
+          "cause": "six untracked files written by concurrent teammates (docs/test-cases/api-qa-*.md, docs/test-cases/mobile-qa-*.md, docs/test-reports/api-qa-*.md, docs/test-reports/mobile-qa-*.md, docs/test-runner/automation-qa-*.py)",
+          "interpretation": "negative control for the same gate: the cleanliness gate refuses a checkout with untracked files, as R1.1 requires; not a product defect and not a case failure"
+        },
+        {
+          "where": "faithful copy of the same commit at C:\\Users\\herbe\\unflaky-projects\\candidates\\fqa-f03-copy (robocopy of . including .git and the prepared submodule; teammates' untracked harness files removed from the copy only)",
+          "HEAD": "42e5f5c667a852acf5a92575f3a1fa5ee263ed3e",
+          "submodule_before": "db1f382bb25f9cc481893105dbead09c86a52f01",
+          "prepare": {"command": "python3 tools/redrock.py prepare", "exit_status": 0, "stdout": "Pinned dependency is ready. Build does not acquire dependencies."},
+          "check": {"command": "python3 tools/redrock.py check", "exit_status": 0, "redrock_commit": "42e5f5c667a852acf5a92575f3a1fa5ee263ed3e", "sources_reported": ["unbiased_strata", "llama_cpp", "rdna4_comparison", "rocr_r9700", "inkling_hip_slice"]},
+          "submodule_after": "db1f382bb25f9cc481893105dbead09c86a52f01 (unchanged)",
+          "checkout_after": "git status --porcelain --untracked-files=all --ignored empty",
+          "no_submodule_update": "prepare on the already-ready dependency printed only the ready line and left the dependency head unchanged"
+        }
+      ]
+    },
+    {
+      "id": "F-04",
+      "title": "build refused on a non-Linux host",
+      "verdict": "passed",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 tools/redrock.py build --engine strata --backend hip --arch gfx1201 --candidate C:\\Users\\herbe\\unflaky-projects\\candidates\\fqa-f04-controlled",
+      "runs": [
+        {"where": "shared checkout", "candidate": "C:\\Users\\herbe\\unflaky-projects\\candidates\\fqa-f04-build-refusal", "exit_status": 1, "stderr": "redrock: This bootstrap supports Linux x86-64 build recipes only.", "candidate_created": false},
+        {"where": "clean copy C:\\Users\\herbe\\unflaky-projects\\candidates\\fqa-f03-copy", "candidate": "C:\\Users\\herbe\\unflaky-projects\\candidates\\fqa-f04-controlled", "exit_status": 1, "stderr": "redrock: This bootstrap supports Linux x86-64 build recipes only.", "candidate_created": false, "checkout_before": "clean", "checkout_after": "clean"}
+      ],
+      "writes_in_checkout": "none: git status --porcelain --untracked-files=all --ignored identical before and after the run in the clean copy; no INCOMPLETE marker, no build directory, no candidate directory anywhere"
+    },
+    {
+      "id": "F-05",
+      "title": "README pins match redrock.lock.json",
+      "verdict": "passed",
+      "pins": [
+        {"name": "engine baseline (unbiased_strata.commit)", "lock": "9f75192287c2abf88c77da3b4b6f54ccee01db83", "readme_quotes": true, "match": true},
+        {"name": "llama.cpp/ggml (llama_cpp.commit)", "lock": "db1f382bb25f9cc481893105dbead09c86a52f01", "readme_quotes": true, "match": true},
+        {"name": "RDNA4 comparison head (rdna4_comparison.commit)", "lock": "e128da05bb493796a51cab0c30aa331ba6648db1", "readme_quotes": true, "match": true}
+      ],
+      "readme_pin_paragraph": "README.md:41 names all three pins in the right roles (initial engine baseline, llama.cpp/ggml, RDNA4 comparison head)",
+      "extra_hashes": "every 40-hex token in README.md also appears in redrock.lock.json; no stale hash",
+      "note": "README.md is UTF-8; reading it with the Windows default code page (cp1252) raises UnicodeDecodeError"
+    },
+    {
+      "id": "F-06",
+      "title": "Release records exist and internal links resolve",
+      "verdict": "passed",
+      "release_records": [
+        {"path": "releases/1.0.0.md", "exists": true, "bytes": 10460, "lines": 85},
+        {"path": "releases/1.0.0.json", "exists": true, "bytes": 12493, "parses": true, "keys": ["version", "status", "release_url", "tested_source", "dependencies", "artifacts", "configuration", "model_and_derived_inputs", "build", "runtime_inventory", "evidence", "limitations"]}
+      ],
+      "links_checked": 17,
+      "links_by_source": {"README.md": 14, "AGENTS.md": 0, "CLAUDE.md": 3},
+      "links_broken": 0,
+      "backticked_paths_checked": 4,
+      "backticked_paths_missing": 0,
+      "anchors_checked": ["docs/HOW_IT_WORKS.md#credits", "docs/HOW_IT_WORKS.md#license", "releases/1.0.0.md#repaired-rocr"],
+      "anchors_missing": 0,
+      "note": "AGENTS.md names its references (docs/KERNEL_POLICY.md, UPSTREAM.md, RELEASING.md) in plain text/backticks rather than markdown links; those paths resolve too"
+    }
+  ],
+  "defects": [],
+  "plan_findings": [
+    {
+      "case": "F-02",
+      "kind": "plan wording contradicts the requirement",
+      "detail": "docs/test-plan.md F-02 expects 'exit code 0' while R1.1 requires the exit status to reflect the outcome; the wrapper exits 1 for this refusal (redrock.py:200) and that is correct. docs/test-environment.md:35 records the same wrong exit=0. Both should be corrected by qa-manager."
+    },
+    {
+      "case": "F-01",
+      "kind": "expectation wording",
+      "detail": "F-01 says 3 FAIL; the count is right but one FAIL is an AssertionError on the missing INCOMPLETE marker (test_redrock.py:222) and two are subtest assertion mismatches at test_redrock.py:153, not the RuntimeError text itself. The suite has no Linux-only skip decorator, so on any non-Linux host 7 of 11 tests report FAIL/ERROR instead of skipping; noted for automation-qa as test-harness quality, not as a product defect."
+    }
+  ],
+  "blockers_for_owner": [
+    "GitHub issues are disabled on Herbertph/redrock (gh api repos/Herbertph/redrock --jq .has_issues -> false; gh issue list -> 'the Herbertph/redrock repository has disabled issues'); no defect in my six cases needed filing, but the team cannot file any defect cycle-wide until issues are enabled."
+  ],
+  "observations": [
+    "The wrapper's cleanliness gate (redrock.py:35) counts untracked and ignored files, so concurrent QA documentation in the shared checkout makes prepare/check refuse with 'Source is not clean'. Correct behaviour; it means every member's prepare/check evidence must be taken on a clean tree (a copy of the same commit worked here).",
+    "The shared checkout stayed free of build artifacts and __pycache__ for all six cases."
+  ]
+}
