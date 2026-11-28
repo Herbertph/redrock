@@ -57,3 +57,15 @@ python3 tools/redrock.py prepare
   checkout (e.g. `C:\Users\herbe\unflaky-projects\candidates\...`).
 - Keep `PYTHONDONTWRITEBYTECODE=1` on Python runs; leave the working tree clean.
 - Nothing to stop at the end (no daemons started); if you start anything, record its PID here.
+
+## Automation QA runs (2026-11-28)
+
+- Command: `python3 docs/test-runner/automation-qa-run-suites.py --out <json> --logdir <dir>`,
+  which runs each `tools/test_*.py` suite as `python3 docs/test-runner/automation-qa-suite-result.py
+  --pattern <suite> --start tools` in its own process (`PYTHONDONTWRITEBYTECODE=1`).
+- Logs and JSON went to `C:/Users/herbe/AppData/Local/Temp/opencode/` (outside the checkout); no
+  `__pycache__` appeared in the tree and `git status` was unchanged by the runs.
+- Nothing started that needs stopping (no servers, no containers, no recorded PIDs).
+- Note for re-runners: `regex` and `numpy` are installed for neither `python3` (3.12.10) nor
+  `python` (3.12.6); `tools/requirements.txt` pins them for CPython 3.11 Linux, so
+  `test_draft_vocab`, `test_iq_pack` and `test_tokenizer_plain_spans` stay blocked on this host.
