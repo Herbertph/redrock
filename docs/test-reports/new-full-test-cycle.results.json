@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "environment": "linux-container (Docker Desktop 29.0.1, python:3.11-slim, CPython 3.11; Windows 11 host, no C/C++ toolchain, no GPU; Linux/ROCm/CUDA runtime targets unreachable)",
+  "recommendation": "GO WITH RESERVATIONS",
+  "totals": { "total": 20, "passed": 14, "failed": 2, "blocked": 0, "outOfScope": 4 },
+  "coveragePercent": 80,
+  "severity": { "critical": 0, "major": 2, "minor": 1 }
+}

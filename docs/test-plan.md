@@ -92,6 +92,21 @@ Out of scope (physical dependency the host cannot satisfy — counted as `outOfS
 | R-03 | Retest of issues #3 and #4 on `main`: confirm the documented defects still exist exactly as filed (or note partial fixes) |
 | R-04 | Flaky detection: suite repeated ≥3× (container), zero unexpected variation |
 
+## Cycle amendment (2026-11-28, at report time)
+
+Mobile-qa and regression-qa were not invoked as separate members this cycle (workflow decision
+recorded in the handoffs). The substance of their cases was executed and counted honestly:
+
+- **M-01**: static UI-surface inventory verified during report review — `frontend/ui_stub/ui.cpp`
+  returns a zero-size UI asset table (no web UI); no mobile surface exists. The executable part
+  (C++ frontend test suite in `frontend/tests/`) requires a C++ toolchain build → out of scope
+  with the runtime bucket. **M-02**: out of scope as planned.
+- **R-01/R-02/R-04**: executed by qa-manager as final verification at branch tip `22bf85b` via the
+  committed runner (`docs/test-runner/automation-qa-container-suites.sh --repeat 3`): fresh clone,
+  39 suite runs, 300 test executions, 297 passed / 3 not passed (the same single test, issue #5),
+  0 skipped, zero flake variation, clone clean afterwards. **R-03**: executed by api-qa (A-01/A-02,
+  issues #3/#4 reproduce unchanged) and automation-qa (issue #5, all runs).
+
 ## Done means
 
 - All 20 planned cases attempted with a recorded outcome (pass / fail / blocked / out of scope).
