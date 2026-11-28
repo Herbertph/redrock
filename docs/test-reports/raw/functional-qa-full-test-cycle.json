@@ -19,17 +19,28 @@
       "verdict": "passed",
       "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p test_redrock.py -v",
       "exit_status": 1,
-      "summary": "Ran 11 tests in 8.056s; FAILED (failures=3, errors=4); 4 ok",
+      "summary": "Ran 11 tests in 8.056s; FAILED (failures=3, errors=4)",
       "repeat_run": {
-        "summary": "Ran 11 tests in 9.398s; FAILED (failures=3, errors=4); 4 ok",
+        "summary": "Ran 11 tests in 9.398s; FAILED (failures=3, errors=4)",
         "outcomes_identical": true
       },
+      "counts": {
+        "tests": 11,
+        "passed": 5,
+        "failed_tests": 2,
+        "failed_events_reported_by_unittest": 3,
+        "failed_note": "one plain FAIL (test_configure_source_mutation_leaves_only_incomplete_candidate) plus one parameterized FAIL with two failing subtests (test_inkling_rejects_other_backend_or_architecture_before_creating_candidate, backend='cuda'/arch='86' and backend='hip'/arch='gfx1101'), which unittest counts as 3 failures",
+        "errors": 4,
+        "skipped": 0
+      },
+      "correction": "Corrected on 2026-11-28 after regression QA's R-04 cross-check: the first version of this record listed only 4 passed tests and omitted test_unsupported_architecture_does_not_fall_back_or_create_candidate. Re-run confirmed 11 tests = 5 ok / 2 failing tests (3 failure events) / 4 errors; verdict unchanged (Passed).",
       "per_test": {
         "ok": [
           "test_dirty_dependency_and_lock_mismatch_fail_before_configuration",
           "test_existing_installation_and_rollback_remain_untouched",
           "test_missing_toolchain_never_acquires_or_creates_candidate",
-          "test_prepare_of_ready_source_is_offline_and_does_not_move_dependency"
+          "test_prepare_of_ready_source_is_offline_and_does_not_move_dependency",
+          "test_unsupported_architecture_does_not_fall_back_or_create_candidate"
         ],
         "error": [
           {"test": "test_build_environment_is_controlled_and_recorded", "cause": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.", "source": "redrock.py:116"},
@@ -43,9 +54,9 @@
           {"test": "test_inkling_rejects_other_backend_or_architecture_before_creating_candidate (backend='hip', arch='gfx1101')", "cause": "AssertionError: 'one R9700' does not match 'This bootstrap supports Linux x86-64 build recipes only.'", "source": "test_redrock.py:153", "classification": "platform boundary consequence: the gate preempts the backend/arch check"}
         ]
       },
-      "classification": "7 non-passing results, all traced to the single Linux-only gate at redrock.py:116; no silent error, no test-code error, no product defect on a supported host",
+      "classification": "7 non-passing test results (2 failing tests, 3 failure events, 4 errors), all traced to the single Linux-only gate at redrock.py:116; no silent error, no test-code error, no product defect on a supported host",
       "artifacts_in_checkout": "none: no __pycache__ outside third_party/ and .git, and git status --porcelain --untracked-files=all --ignored showed only other members' documentation files",
-      "vacuous_pass_note": "On this host the 4 ok tests pass because build_candidate raises at the gate and creates no candidate; they do not exercise their named checks (dirty dependency, existing installation, missing toolchain, unsupported architecture). Their ok results are not evidence for those refusals on this host."
+      "vacuous_pass_note": "On this host the 5 ok tests pass because build_candidate raises at the gate and creates no candidate; they do not exercise their named checks (dirty dependency, existing installation, missing toolchain, unsupported architecture, prepare of a ready source). Their ok results are not evidence for those refusals on this host."
     },
     {
       "id": "F-02",

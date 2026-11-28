@@ -37,7 +37,9 @@ Both are removed after the run; the shared checkout was left as found.
 
 `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p test_redrock.py -v`
 → `Ran 11 tests in 8.056s`, exit 1, `FAILED (failures=3, errors=4)`. Repeat run: identical outcome
-set (`Ran 11 tests in 9.398s`, same 4 ok / 4 error / 3 fail).
+set (`Ran 11 tests in 9.398s`, same summary). Folded: **11 tests = 5 passed, 2 failing tests, 4 errors**
+(unittest reports 3 failures because one failing test is parameterized: `cuda`/`86` and
+`hip`/`gfx1101` are two failure events).
 
 | Test | Outcome | Trace |
 | --- | --- | --- |
@@ -45,12 +47,18 @@ set (`Ran 11 tests in 9.398s`, same 4 ok / 4 error / 3 fail).
 | `test_existing_installation_and_rollback_remain_untouched` | ok | — |
 | `test_missing_toolchain_never_acquires_or_creates_candidate` | ok | — |
 | `test_prepare_of_ready_source_is_offline_and_does_not_move_dependency` | ok | — |
+| `test_unsupported_architecture_does_not_fall_back_or_create_candidate` | ok | — |
 | `test_build_environment_is_controlled_and_recorded` | ERROR | `redrock.py:116` platform gate |
 | `test_candidate_contains_only_selected_engine_metadata_and_licenses` | ERROR | `redrock.py:116` platform gate |
 | `test_cuda_packages_its_matching_kquant_library_without_changing_target` | ERROR | `redrock.py:116` platform gate |
 | `test_inkling_candidate_selects_hip_engine_and_retains_maya_license` | ERROR | `redrock.py:116` platform gate |
 | `test_configure_source_mutation_leaves_only_incomplete_candidate` | FAIL | `test_redrock.py:222` — no `INCOMPLETE` marker, because the gate refused before the candidate existed |
 | `test_inkling_rejects_other_backend_or_architecture_before_creating_candidate` (`cuda`/`86`, `hip`/`gfx1101`) | FAIL ×2 | `test_redrock.py:153` — `"one R9700"` does not match the Linux-only message, because the gate runs first |
+
+> Correction (2026-11-28, after regression QA's R-04 cross-check): the first version of this section
+> listed 4 passed tests and omitted `test_unsupported_architecture_does_not_fall_back_or_create_candidate`.
+> The suite always ran 11 tests; the record was incomplete. Re-run confirmed the counts above; the
+> verdict is unchanged.
 
 Verdict **Passed**: every non-pass names the documented platform boundary
 (`RuntimeError: This bootstrap supports Linux x86-64 build recipes only.`) or is its direct consequence;
@@ -59,7 +67,7 @@ no fixture artifact appeared in the checkout.
 
 Two things a reader of that summary must not over-read:
 
-- The 4 `ok` results are **vacuous on this host**: those tests assert "raised and created no candidate",
+- The 5 `ok` results are **vacuous on this host**: those tests assert "raised and created no candidate",
   which the platform gate satisfies before their named check (dirty dependency, existing installation,
   missing toolchain, unsupported architecture) ever runs. They prove nothing about those refusals here.
 - The suite has no Linux-only skip (`unittest.skipUnless(platform.system() == "Linux", …)`), so on any
