@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "planned": 3,
+  "done": 3,
+  "passed": 2,
+  "failed": 1,
+  "blocked": 0,
+  "label": "Triage"
+}

@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "member": "automation-qa",
+  "cycle": "full-test-cycle",
+  "branch": "feature/full-test-cycle",
+  "generatedAt": "2026-11-28T13:39:42-0300",
+  "environment": {
+    "host": "Windows 11, Git Bash, checkout C:/Users/herbe/unflaky-projects/redrock",
+    "python": "3.12.10",
+    "pythonExecutable": "C:\\Users\\herbe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+    "command": "python3 docs/test-runner/automation-qa-run-suites.py --out <json> --logdir <dir outside the checkout>",
+    "isolation": "each suite runs in its own process via docs/test-runner/automation-qa-suite-result.py with PYTHONDONTWRITEBYTECODE=1",
+    "evidenceLogs": "C:/Users/herbe/AppData/Local/Temp/opencode/redrock-suite-logs/<suite>-run1.log (outside the checkout)",
+    "submodulePin": "db1f382bb25f9cc481893105dbead09c86a52f01"
+  },
+  "cases": [
+    {
+      "id": "AU-01",
+      "status": "passed",
+      "detail": "All 13 tools/test_*.py suites executed individually: 70 tests, 59 passed, 3 failed, 8 errored, 0 skipped. No product code changed (test-only harness under docs/test-runner/).",
+      "counts": {
+        "testsRun": 70,
+        "passed": 59,
+        "failed": 3,
+        "error": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "id": "AU-02",
+      "status": "failed",
+      "detail": "All 11 non-passing tests triaged: 7 platform-gate (Linux x86-64 refusal or POSIX-only API), 3 blocked by absent CPython-3.11-Linux dependency pins (numpy, regex), 1 genuine defect (test_polystrata_names). The defect could not be filed: GitHub issues are disabled (HTTP 410) - see defects[0] and issueFiling.",
+      "counts": {
+        "total": 11,
+        "platformGate": 7,
+        "blockedDependency": 3,
+        "defect": 1
+      }
+    },
+    {
+      "id": "AU-03",
+      "status": "passed",
+      "detail": "git status --porcelain identical before and after the runs (only the new docs/test-runner/ harness); no __pycache__ or *.pyc inside the checkout outside third_party/; submodule still at the pinned gitlink; suite fixtures use %TEMP%.",
+      "evidence": [
+        "before: '?? docs/test-runner/'",
+        "after: '?? docs/test-runner/'",
+        "find . -name __pycache__ (excl. third_party): none",
+        "git submodule status: db1f382bb25f9cc481893105dbead09c86a52f01 (unchanged)"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "status": "not-filed-issues-disabled",
+      "suite": "test_polystrata_names",
+      "test": "test_polystrata_names.Names.test_nothing_is_left_to_rename",
+      "source": "tools/test_polystrata_names.py:34",
+      "title": "test_polystrata_names::test_nothing_is_left_to_rename fails: 10 tracked files still contain a bare \"Strata\"",
+      "observed": "tools/polystrata_names.py --check prints '10 files would change' (11 with this cycle's docs/test-plan.md) and returns 1; the unit test expects 0.",
+      "reproducedOnMain": "yes - a git-archive snapshot of main (12489ff) in %TEMP% lists the same 9 pre-existing files",
+      "files": [
+        "PLAN.md:148",
+        "PLAN.md:182",
+        "README.md:5",
+        "README.md:108",
+        "README.md:114",
+        "SPEC.md:4",
+        "SPEC.md:17",
+        "UPSTREAM.md:235",
+        "UPSTREAM.md:239",
+        "docs/BACKENDS.md:851",
+        "docs/DEEPSEEK41.md:6",
+        "docs/DEEPSEEK41.md:166",
+        "docs/HY4.md:15",
+        "docs/HY4.md:46",
+        "docs/HY4.md:94",
+        "docs/MEMORY_LAYOUT.md:5",
+        "docs/MODEL-FILES.md:13",
+        "tools/dsv41/pack_gguf.py:2",
+        "tools/dsv41/pack_gguf.py:49",
+        "CLAUDE.md:8"
+      ],
+      "notCausedByThisCycle": "the only cycle-added entry is docs/test-plan.md; the other 10 predate the branch",
+      "suggestedFix": "Run tools/polystrata_names.py and review the diff, or add the intended upstream references to KEEP in tools/polystrata_names.py (e.g. 'Strata-family', the HY4 comparison table headers, the docs/MEMORY_LAYOUT.md image alt text)."
+    }
+  ],
+  "issueFiling": {
+    "attempted": true,
+    "repository": "Herbertph/redrock",
+    "error": "gh api -X POST repos/Herbertph/redrock/issues -> HTTP 410 'Issues has been disabled in this repository.'",
+    "blockedBy": "repository settings, not by QA"
+  },
+  "suites": [
+    {
+      "suite": "test_bench_eviction.py",
+      "exitCode": 0,
+      "wallSeconds": 0.187,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 14,
+        "passed": 14,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_bench_eviction-run1.log"
+    },
+    {
+      "suite": "test_check_isa_guard.py",
+      "exitCode": 0,
+      "wallSeconds": 0.134,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 9,
+        "passed": 9,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_check_isa_guard-run1.log"
+    },
+    {
+      "suite": "test_draft_vocab.py",
+      "exitCode": 1,
+      "wallSeconds": 0.136,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 1,
+        "passed": 0,
+        "failed": 0,
+        "error": 1,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 1,
+        "defect": 0
+      },
+      "tests": [
+        {
+          "id": "unittest.loader._FailedTest.test_draft_vocab",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'",
+          "triage": "blocked-dependency",
+          "triageEvidence": "ImportError: No module named 'regex' (tools/strata_tokenizer.py:24); tools/requirements.txt pins regex==2025.11.3 for CPython 3.11 Linux only"
+        }
+      ],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_draft_vocab-run1.log"
+    },
+    {
+      "suite": "test_glm_draft_fetch.py",
+      "exitCode": 0,
+      "wallSeconds": 0.343,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 10,
+        "passed": 10,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_glm_draft_fetch-run1.log"
+    },
+    {
+      "suite": "test_iq_pack.py",
+      "exitCode": 1,
+      "wallSeconds": 0.232,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 1,
+        "passed": 0,
+        "failed": 0,
+        "error": 1,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 1,
+        "defect": 0
+      },
+      "tests": [
+        {
+          "id": "unittest.loader._FailedTest.test_iq_pack",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'numpy'",
+          "triage": "blocked-dependency",
+          "triageEvidence": "ImportError: No module named 'numpy' (tools/test_iq_pack.py:12); tools/requirements.txt pins numpy==2.3.4 for CPython 3.11 Linux only"
+        }
+      ],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_iq_pack-run1.log"
+    },
+    {
+      "suite": "test_make_profile.py",
+      "exitCode": 0,
+      "wallSeconds": 0.231,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 7,
+        "passed": 7,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_make_profile-run1.log"
+    },
+    {
+      "suite": "test_make_profile_mix.py",
+      "exitCode": 0,
+      "wallSeconds": 0.56,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 2,
+        "passed": 2,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_make_profile_mix-run1.log"
+    },
+    {
+      "suite": "test_polystrata_names.py",
+      "exitCode": 1,
+      "wallSeconds": 0.437,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 2,
+        "passed": 1,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 1
+      },
+      "tests": [
+        {
+          "id": "test_polystrata_names.Names.test_nothing_is_left_to_rename",
+          "outcome": "failed",
+          "detail": "tools/dsv41/pack_gguf.py",
+          "triage": "defect",
+          "triageEvidence": "assertEqual(left, 0) fails: tools/polystrata_names.py --check lists 10 tracked files (11 with this cycle's docs/test-plan.md) that still contain a bare 'Strata' the project's own rename tool would rewrite"
+        }
+      ],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_polystrata_names-run1.log"
+    },
+    {
+      "suite": "test_qualify_inkling.py",
+      "exitCode": 1,
+      "wallSeconds": 0.93,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 4,
+        "passed": 3,
+        "failed": 0,
+        "error": 1,
+        "skipped": 0,
+        "platformGate": 1,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [
+        {
+          "id": "test_qualify_inkling.ProbeTests.test_probe_stops_only_its_own_process_group",
+          "outcome": "error",
+          "detail": "AttributeError: module 'os' has no attribute 'killpg'. Did you mean: 'kill'?",
+          "triage": "platform-gate",
+          "triageEvidence": "os.killpg is POSIX-only; tools/qualify_inkling.py:142 raises AttributeError on Windows. The suite has no skipUnless(os.name == 'posix') guard"
+        }
+      ],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_qualify_inkling-run1.log"
+    },
+    {
+      "suite": "test_redrock.py",
+      "exitCode": 1,
+      "wallSeconds": 9.015,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 3,
+        "errors": 4,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 11,
+        "passed": 5,
+        "failed": 2,
+        "error": 4,
+        "skipped": 0,
+        "platformGate": 6,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [
+        {
+          "id": "test_redrock.CandidateTests.test_build_environment_is_controlled_and_recorded",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.",
+          "triage": "platform-gate",
+          "triageEvidence": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only. (tools/redrock.py:116) - build path unreachable on Windows"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_candidate_contains_only_selected_engine_metadata_and_licenses",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.",
+          "triage": "platform-gate",
+          "triageEvidence": "tools/redrock.py:116 Linux-only refusal before any candidate work"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_configure_source_mutation_leaves_only_incomplete_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: False is not true",
+          "triage": "platform-gate",
+          "triageEvidence": "platform refusal happens before the candidate directory exists (tools/redrock.py:116 vs tools/test_redrock.py:222), so no INCOMPLETE marker can exist - consistent with requirement R2.1 'refused before any directory is created'"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_cuda_packages_its_matching_kquant_library_without_changing_target",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.",
+          "triage": "platform-gate",
+          "triageEvidence": "tools/redrock.py:116 Linux-only refusal before any candidate work"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_candidate_selects_hip_engine_and_retains_maya_license",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only.",
+          "triage": "platform-gate",
+          "triageEvidence": "tools/redrock.py:116 Linux-only refusal before any candidate work"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_rejects_other_backend_or_architecture_before_creating_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: \"one R9700\" does not match \"This bootstrap supports Linux x86-64 build recipes only.\"",
+          "triage": "platform-gate",
+          "triageEvidence": "subtests cuda/86 and hip/gfx1101 expect 'one R9700' but get the platform refusal first (tools/redrock.py:116 before tools/test_redrock.py:153)"
+        }
+      ],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_redrock-run1.log"
+    },
+    {
+      "suite": "test_source_nul_bytes.py",
+      "exitCode": 0,
+      "wallSeconds": 0.841,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 2,
+        "passed": 2,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_source_nul_bytes-run1.log"
+    },
+    {
+      "suite": "test_strata_inspect.py",
+      "exitCode": 0,
+      "wallSeconds": 0.41,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 6,
+        "passed": 6,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 0,
+        "defect": 0
+      },
+      "tests": [],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_strata_inspect-run1.log"
+    },
+    {
+      "suite": "test_tokenizer_plain_spans.py",
+      "exitCode": 1,
+      "wallSeconds": 0.31,
+      "run": 1,
+      "unittestSummary": {
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "counts": {
+        "testsRun": 1,
+        "passed": 0,
+        "failed": 0,
+        "error": 1,
+        "skipped": 0,
+        "platformGate": 0,
+        "blockedDependency": 1,
+        "defect": 0
+      },
+      "tests": [
+        {
+          "id": "unittest.loader._FailedTest.test_tokenizer_plain_spans",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'",
+          "triage": "blocked-dependency",
+          "triageEvidence": "ImportError: No module named 'regex' via tools/strata_tokenizer.py:24"
+        }
+      ],
+      "evidenceLog": "C:\\Users\\herbe\\AppData\\Local\\Temp\\opencode\\redrock-suite-logs\\test_tokenizer_plain_spans-run1.log"
+    }
+  ]
+}

@@ -1,0 +1,1553 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-28T13:44:45-0300",
+  "repo": "C:\\Users\\herbe\\unflaky-projects\\redrock",
+  "python": "3.12.10",
+  "pythonExecutable": "C:\\Users\\herbe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+  "logDir": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs",
+  "suitesRun": 39,
+  "runs": [
+    {
+      "pattern": "test_bench_eviction.py",
+      "testsRun": 14,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 14,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_bench_eviction.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.182,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_bench_eviction-run1.log"
+    },
+    {
+      "pattern": "test_bench_eviction.py",
+      "testsRun": 14,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 14,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_bench_eviction.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.172,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_bench_eviction-run2.log"
+    },
+    {
+      "pattern": "test_bench_eviction.py",
+      "testsRun": 14,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 14,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_bench_eviction.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.16,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_bench_eviction-run3.log"
+    },
+    {
+      "pattern": "test_check_isa_guard.py",
+      "testsRun": 9,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 9,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_check_isa_guard.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.124,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_check_isa_guard-run1.log"
+    },
+    {
+      "pattern": "test_check_isa_guard.py",
+      "testsRun": 9,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 9,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_check_isa_guard.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.119,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_check_isa_guard-run2.log"
+    },
+    {
+      "pattern": "test_check_isa_guard.py",
+      "testsRun": 9,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 9,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_check_isa_guard.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.121,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_check_isa_guard-run3.log"
+    },
+    {
+      "pattern": "test_draft_vocab.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_draft_vocab",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_draft_vocab.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.134,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_draft_vocab-run1.log"
+    },
+    {
+      "pattern": "test_draft_vocab.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_draft_vocab",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_draft_vocab.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.125,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_draft_vocab-run2.log"
+    },
+    {
+      "pattern": "test_draft_vocab.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_draft_vocab",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_draft_vocab.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.127,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_draft_vocab-run3.log"
+    },
+    {
+      "pattern": "test_glm_draft_fetch.py",
+      "testsRun": 10,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 10,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_glm_draft_fetch.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.258,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_glm_draft_fetch-run1.log"
+    },
+    {
+      "pattern": "test_glm_draft_fetch.py",
+      "testsRun": 10,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 10,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_glm_draft_fetch.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.253,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_glm_draft_fetch-run2.log"
+    },
+    {
+      "pattern": "test_glm_draft_fetch.py",
+      "testsRun": 10,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 10,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_glm_draft_fetch.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.255,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_glm_draft_fetch-run3.log"
+    },
+    {
+      "pattern": "test_iq_pack.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_iq_pack",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'numpy'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_iq_pack.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.175,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_iq_pack-run1.log"
+    },
+    {
+      "pattern": "test_iq_pack.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_iq_pack",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'numpy'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_iq_pack.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.171,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_iq_pack-run2.log"
+    },
+    {
+      "pattern": "test_iq_pack.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_iq_pack",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'numpy'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_iq_pack.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.175,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_iq_pack-run3.log"
+    },
+    {
+      "pattern": "test_make_profile.py",
+      "testsRun": 7,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 7,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_make_profile.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.142,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_make_profile-run1.log"
+    },
+    {
+      "pattern": "test_make_profile.py",
+      "testsRun": 7,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 7,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_make_profile.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.129,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_make_profile-run2.log"
+    },
+    {
+      "pattern": "test_make_profile.py",
+      "testsRun": 7,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 7,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_make_profile.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.142,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_make_profile-run3.log"
+    },
+    {
+      "pattern": "test_make_profile_mix.py",
+      "testsRun": 2,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 2,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_make_profile_mix.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.482,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_make_profile_mix-run1.log"
+    },
+    {
+      "pattern": "test_make_profile_mix.py",
+      "testsRun": 2,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 2,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_make_profile_mix.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.482,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_make_profile_mix-run2.log"
+    },
+    {
+      "pattern": "test_make_profile_mix.py",
+      "testsRun": 2,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 2,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_make_profile_mix.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.504,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_make_profile_mix-run3.log"
+    },
+    {
+      "pattern": "test_polystrata_names.py",
+      "testsRun": 2,
+      "wasSuccessful": false,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 1,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_polystrata_names.Names.test_nothing_is_left_to_rename",
+          "outcome": "failed",
+          "detail": "tools/dsv41/pack_gguf.py"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_polystrata_names.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.391,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_polystrata_names-run1.log"
+    },
+    {
+      "pattern": "test_polystrata_names.py",
+      "testsRun": 2,
+      "wasSuccessful": false,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 1,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_polystrata_names.Names.test_nothing_is_left_to_rename",
+          "outcome": "failed",
+          "detail": "tools/dsv41/pack_gguf.py"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_polystrata_names.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.364,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_polystrata_names-run2.log"
+    },
+    {
+      "pattern": "test_polystrata_names.py",
+      "testsRun": 2,
+      "wasSuccessful": false,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 1,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_polystrata_names.Names.test_nothing_is_left_to_rename",
+          "outcome": "failed",
+          "detail": "tools/dsv41/pack_gguf.py"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_polystrata_names.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.391,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_polystrata_names-run3.log"
+    },
+    {
+      "pattern": "test_qualify_inkling.py",
+      "testsRun": 4,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 3,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_qualify_inkling.ProbeTests.test_probe_stops_only_its_own_process_group",
+          "outcome": "error",
+          "detail": "AttributeError: module 'os' has no attribute 'killpg'. Did you mean: 'kill'?"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_qualify_inkling.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.853,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_qualify_inkling-run1.log"
+    },
+    {
+      "pattern": "test_qualify_inkling.py",
+      "testsRun": 4,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 3,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_qualify_inkling.ProbeTests.test_probe_stops_only_its_own_process_group",
+          "outcome": "error",
+          "detail": "AttributeError: module 'os' has no attribute 'killpg'. Did you mean: 'kill'?"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_qualify_inkling.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.844,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_qualify_inkling-run2.log"
+    },
+    {
+      "pattern": "test_qualify_inkling.py",
+      "testsRun": 4,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 3,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_qualify_inkling.ProbeTests.test_probe_stops_only_its_own_process_group",
+          "outcome": "error",
+          "detail": "AttributeError: module 'os' has no attribute 'killpg'. Did you mean: 'kill'?"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_qualify_inkling.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.837,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_qualify_inkling-run3.log"
+    },
+    {
+      "pattern": "test_redrock.py",
+      "testsRun": 11,
+      "wasSuccessful": false,
+      "failures": 3,
+      "errors": 4,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 5,
+        "notPassed": 6,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_redrock.CandidateTests.test_build_environment_is_controlled_and_recorded",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_candidate_contains_only_selected_engine_metadata_and_licenses",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_configure_source_mutation_leaves_only_incomplete_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: False is not true"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_cuda_packages_its_matching_kquant_library_without_changing_target",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_candidate_selects_hip_engine_and_retains_maya_license",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_rejects_other_backend_or_architecture_before_creating_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: \"one R9700\" does not match \"This bootstrap supports Linux x86-64 build recipes only.\""
+        }
+      ],
+      "rawFailureEntries": 7,
+      "exitCode": 1,
+      "suite": "test_redrock.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 4.231,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_redrock-run1.log"
+    },
+    {
+      "pattern": "test_redrock.py",
+      "testsRun": 11,
+      "wasSuccessful": false,
+      "failures": 3,
+      "errors": 4,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 5,
+        "notPassed": 6,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_redrock.CandidateTests.test_build_environment_is_controlled_and_recorded",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_candidate_contains_only_selected_engine_metadata_and_licenses",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_configure_source_mutation_leaves_only_incomplete_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: False is not true"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_cuda_packages_its_matching_kquant_library_without_changing_target",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_candidate_selects_hip_engine_and_retains_maya_license",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_rejects_other_backend_or_architecture_before_creating_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: \"one R9700\" does not match \"This bootstrap supports Linux x86-64 build recipes only.\""
+        }
+      ],
+      "rawFailureEntries": 7,
+      "exitCode": 1,
+      "suite": "test_redrock.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 4.385,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_redrock-run2.log"
+    },
+    {
+      "pattern": "test_redrock.py",
+      "testsRun": 11,
+      "wasSuccessful": false,
+      "failures": 3,
+      "errors": 4,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 5,
+        "notPassed": 6,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "test_redrock.CandidateTests.test_build_environment_is_controlled_and_recorded",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_candidate_contains_only_selected_engine_metadata_and_licenses",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_configure_source_mutation_leaves_only_incomplete_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: False is not true"
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_cuda_packages_its_matching_kquant_library_without_changing_target",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_candidate_selects_hip_engine_and_retains_maya_license",
+          "outcome": "error",
+          "detail": "RuntimeError: This bootstrap supports Linux x86-64 build recipes only."
+        },
+        {
+          "id": "test_redrock.CandidateTests.test_inkling_rejects_other_backend_or_architecture_before_creating_candidate",
+          "outcome": "failed",
+          "detail": "AssertionError: \"one R9700\" does not match \"This bootstrap supports Linux x86-64 build recipes only.\""
+        }
+      ],
+      "rawFailureEntries": 7,
+      "exitCode": 1,
+      "suite": "test_redrock.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 5.497,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_redrock-run3.log"
+    },
+    {
+      "pattern": "test_source_nul_bytes.py",
+      "testsRun": 2,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 2,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_source_nul_bytes.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.422,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_source_nul_bytes-run1.log"
+    },
+    {
+      "pattern": "test_source_nul_bytes.py",
+      "testsRun": 2,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 2,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_source_nul_bytes.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.43,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_source_nul_bytes-run2.log"
+    },
+    {
+      "pattern": "test_source_nul_bytes.py",
+      "testsRun": 2,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 2,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_source_nul_bytes.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.453,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_source_nul_bytes-run3.log"
+    },
+    {
+      "pattern": "test_strata_inspect.py",
+      "testsRun": 6,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 6,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_strata_inspect.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.243,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_strata_inspect-run1.log"
+    },
+    {
+      "pattern": "test_strata_inspect.py",
+      "testsRun": 6,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 6,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_strata_inspect.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.208,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_strata_inspect-run2.log"
+    },
+    {
+      "pattern": "test_strata_inspect.py",
+      "testsRun": 6,
+      "wasSuccessful": true,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 6,
+        "notPassed": 0,
+        "skipped": 0
+      },
+      "perTest": [],
+      "rawFailureEntries": 0,
+      "exitCode": 0,
+      "suite": "test_strata_inspect.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.212,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_strata_inspect-run3.log"
+    },
+    {
+      "pattern": "test_tokenizer_plain_spans.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_tokenizer_plain_spans",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_tokenizer_plain_spans.py",
+      "run": 1,
+      "timedOut": false,
+      "wallSeconds": 0.179,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_tokenizer_plain_spans-run1.log"
+    },
+    {
+      "pattern": "test_tokenizer_plain_spans.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_tokenizer_plain_spans",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_tokenizer_plain_spans.py",
+      "run": 2,
+      "timedOut": false,
+      "wallSeconds": 0.181,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_tokenizer_plain_spans-run2.log"
+    },
+    {
+      "pattern": "test_tokenizer_plain_spans.py",
+      "testsRun": 1,
+      "wasSuccessful": false,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "unexpectedSuccesses": 0,
+      "topLevelCounts": {
+        "passed": 0,
+        "notPassed": 1,
+        "skipped": 0
+      },
+      "perTest": [
+        {
+          "id": "unittest.loader._FailedTest.test_tokenizer_plain_spans",
+          "outcome": "error",
+          "detail": "ModuleNotFoundError: No module named 'regex'"
+        }
+      ],
+      "rawFailureEntries": 1,
+      "exitCode": 1,
+      "suite": "test_tokenizer_plain_spans.py",
+      "run": 3,
+      "timedOut": false,
+      "wallSeconds": 0.175,
+      "log": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs\\test_tokenizer_plain_spans-run3.log"
+    }
+  ],
+  "member": "regression-qa",
+  "cycle": "full-test-cycle",
+  "branch": "feature/full-test-cycle",
+  "commitUnderTest": "f273425d1a1690eb8f5b3856b70be1bd94cf4cb3",
+  "environment": {
+    "host": "Windows 11, Git Bash, checkout C:/Users/herbe/unflaky-projects/redrock",
+    "python": "3.12.10",
+    "pythonExecutable": "C:\\Users\\herbe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\\python.exe",
+    "command": "python3 docs/test-runner/automation-qa-run-suites.py --out docs/test-reports/raw/regression-qa-full-test-cycle.json --logdir $TEMP/redrock-suite-logs --repeat 3",
+    "logDir": "C:\\Users\\herbe\\AppData\\Local\\Temp\\redrock-suite-logs",
+    "submodulePin": "db1f382bb25f9cc481893105dbead09c86a52f01",
+    "servicesStarted": [],
+    "nothingToStop": true
+  },
+  "summary": {
+    "suiteRuns": 39,
+    "suites": 13,
+    "repeat": 3,
+    "testsPerRun": 70,
+    "passedPerRun": 59,
+    "notPassedPerRun": 11,
+    "flakyTestsFound": 0
+  },
+  "flakiness": {
+    "method": "each of the 13 tools/test_*.py suites ran 3x in its own process; per-test (id, outcome) signatures compared across the 3 runs of each suite; a test whose outcome differed between runs would be flaky",
+    "result": "no flaky test: every suite produced identical per-test outcome sets and identical counts in all 3 runs",
+    "perSuite": [
+      {
+        "suite": "test_bench_eviction.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 14,
+          "passed": 14,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.182,
+          0.172,
+          0.16
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_check_isa_guard.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 9,
+          "passed": 9,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.124,
+          0.119,
+          0.121
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_draft_vocab.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 1,
+          "passed": 0,
+          "notPassed": 1,
+          "failures": 0,
+          "errors": 1,
+          "exitCode": 1
+        },
+        "wallSeconds": [
+          0.134,
+          0.125,
+          0.127
+        ],
+        "notPassingTests": [
+          "unittest.loader._FailedTest.test_draft_vocab"
+        ],
+        "flaky": false
+      },
+      {
+        "suite": "test_glm_draft_fetch.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 10,
+          "passed": 10,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.258,
+          0.253,
+          0.255
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_iq_pack.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 1,
+          "passed": 0,
+          "notPassed": 1,
+          "failures": 0,
+          "errors": 1,
+          "exitCode": 1
+        },
+        "wallSeconds": [
+          0.175,
+          0.171,
+          0.175
+        ],
+        "notPassingTests": [
+          "unittest.loader._FailedTest.test_iq_pack"
+        ],
+        "flaky": false
+      },
+      {
+        "suite": "test_make_profile.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 7,
+          "passed": 7,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.142,
+          0.129,
+          0.142
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_make_profile_mix.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 2,
+          "passed": 2,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.482,
+          0.482,
+          0.504
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_polystrata_names.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 2,
+          "passed": 1,
+          "notPassed": 1,
+          "failures": 1,
+          "errors": 0,
+          "exitCode": 1
+        },
+        "wallSeconds": [
+          0.391,
+          0.364,
+          0.391
+        ],
+        "notPassingTests": [
+          "test_polystrata_names.Names.test_nothing_is_left_to_rename"
+        ],
+        "flaky": false
+      },
+      {
+        "suite": "test_qualify_inkling.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 4,
+          "passed": 3,
+          "notPassed": 1,
+          "failures": 0,
+          "errors": 1,
+          "exitCode": 1
+        },
+        "wallSeconds": [
+          0.853,
+          0.844,
+          0.837
+        ],
+        "notPassingTests": [
+          "test_qualify_inkling.ProbeTests.test_probe_stops_only_its_own_process_group"
+        ],
+        "flaky": false
+      },
+      {
+        "suite": "test_redrock.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 11,
+          "passed": 5,
+          "notPassed": 6,
+          "failures": 3,
+          "errors": 4,
+          "exitCode": 1
+        },
+        "wallSeconds": [
+          4.231,
+          4.385,
+          5.497
+        ],
+        "notPassingTests": [
+          "test_redrock.CandidateTests.test_build_environment_is_controlled_and_recorded",
+          "test_redrock.CandidateTests.test_candidate_contains_only_selected_engine_metadata_and_licenses",
+          "test_redrock.CandidateTests.test_configure_source_mutation_leaves_only_incomplete_candidate",
+          "test_redrock.CandidateTests.test_cuda_packages_its_matching_kquant_library_without_changing_target",
+          "test_redrock.CandidateTests.test_inkling_candidate_selects_hip_engine_and_retains_maya_license",
+          "test_redrock.CandidateTests.test_inkling_rejects_other_backend_or_architecture_before_creating_candidate"
+        ],
+        "flaky": false
+      },
+      {
+        "suite": "test_source_nul_bytes.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 2,
+          "passed": 2,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.422,
+          0.43,
+          0.453
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_strata_inspect.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 6,
+          "passed": 6,
+          "notPassed": 0,
+          "failures": 0,
+          "errors": 0,
+          "exitCode": 0
+        },
+        "wallSeconds": [
+          0.243,
+          0.208,
+          0.212
+        ],
+        "notPassingTests": [],
+        "flaky": false
+      },
+      {
+        "suite": "test_tokenizer_plain_spans.py",
+        "runs": 3,
+        "identicalPerTestOutcomes": true,
+        "identicalCounts": true,
+        "counts": {
+          "testsRun": 1,
+          "passed": 0,
+          "notPassed": 1,
+          "failures": 0,
+          "errors": 1,
+          "exitCode": 1
+        },
+        "wallSeconds": [
+          0.179,
+          0.181,
+          0.175
+        ],
+        "notPassingTests": [
+          "unittest.loader._FailedTest.test_tokenizer_plain_spans"
+        ],
+        "flaky": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "R-01",
+      "title": "test_redrock.py re-run 3x, per-test outcomes diffed",
+      "status": "passed",
+      "detail": "3 harness runs plus 1 direct `python3 -m unittest discover -s tools -p test_redrock.py -v` run. All runs: Ran 11 tests, 5 passed / 2 failed / 4 error, exit 1, same 11 test ids with the same outcomes. Wall time 4.2-5.5s. No test that passed in one run failed in another.",
+      "evidence": [
+        "raw JSON flakiness.perSuite[test_redrock.py]",
+        "logdir test_redrock-run1..3.log"
+      ]
+    },
+    {
+      "id": "R-02",
+      "title": "Every suite that passed in AU-01 re-run 3x (all 13 suites executed)",
+      "status": "passed",
+      "detail": "All 8 suites green in AU-01 stayed green in all 3 runs: test_bench_eviction 14/14, test_check_isa_guard 9/9, test_glm_draft_fetch 10/10, test_make_profile 7/7, test_make_profile_mix 2/2, test_source_nul_bytes 2/2, test_strata_inspect 6/6, plus the 5 passing tests of test_redrock. The 5 known non-green suites repeated their exact AU-01 results (draft_vocab, iq_pack, tokenizer_plain_spans blocked-dependency; polystrata_names 1 failure = D1; qualify_inkling 1 POSIX-only error).",
+      "evidence": [
+        "39 suite runs, 18 non-passing runs = the 6 known non-green suites x 3"
+      ]
+    },
+    {
+      "id": "R-03",
+      "title": "redrock.py check twice after prepare: idempotent",
+      "status": "passed",
+      "detail": "`python3 tools/redrock.py check` run twice on the prepared checkout (submodule db1f382b): exit 0 both times, stdout byte-identical (same redrock_commit f273425, same five source records), stderr empty, `git status --porcelain --untracked-files=all --ignored` empty after both runs. check wrote nothing.",
+      "evidence": [
+        "compare of the two captured outputs: no difference"
+      ]
+    },
+    {
+      "id": "R-04",
+      "title": "Cross-check every member's raw totals against their report tables",
+      "status": "failed",
+      "detail": "One mismatch: functional-qa F-01 reports 4 ok tests (report text, table and raw per_test.ok), but the suite has 11 tests of which 5 pass (the 4 listed plus test_unsupported_architecture_does_not_fall_back_or_create_candidate, absent from both the report table and the raw JSON). Every other total matches (see crossCheck).",
+      "mismatchOwner": "functional-qa"
+    }
+  ],
+  "crossCheck": {
+    "automation-qa": {
+      "raw": {
+        "planned": 3,
+        "done": 3,
+        "passed": 2,
+        "failed": 1,
+        "blocked": 0
+      },
+      "report": "AU-01 Passed, AU-02 Failed, AU-03 Passed (3 cases)",
+      "suiteTotals": {
+        "rawTestsRun": 70,
+        "regressionRerun": 70,
+        "rawPassed": 59,
+        "regressionRerunPassed": 59,
+        "rawFailed": 3,
+        "regressionRerunFailed": 3,
+        "rawError": 8,
+        "regressionRerunError": 8
+      },
+      "perSuite": "all 13 per-suite counts in the AU-01 table equal the raw JSON and the regression re-run",
+      "verdict": "consistent"
+    },
+    "functional-qa": {
+      "raw": {
+        "planned": 6,
+        "done": 6,
+        "passed": 6,
+        "failed": 0,
+        "blocked": 0
+      },
+      "report": "6 cases, 6 passed / 0 failed / 0 blocked",
+      "verdict": "case totals consistent; F-01 per-test totals inconsistent (see cases[R-04])",
+      "mismatch": {
+        "case": "F-01",
+        "claimed": "4 ok / 4 error / 3 fail entries (10 tests named)",
+        "actual": "5 passed / 4 error / 2 failed tests (11 tests)",
+        "missingFromReportAndRaw": "test_redrock.CandidateTests.test_unsupported_architecture_does_not_fall_back_or_create_candidate",
+        "crossReference": "docs/test-environment.md:28 records 5 passed / 2 failed / 4 errors, which matches the run; the functional report is the outlier",
+        "impact": "QA documentation only: functional-qa's written evidence understates one passing test. No product impact, no test-code impact, no case verdict changes (F-01 stays Passed)."
+      }
+    },
+    "api-qa": {
+      "raw": {
+        "planned": 4,
+        "done": 4,
+        "passed": 2,
+        "failed": 1,
+        "blocked": 1
+      },
+      "report": "4 cases, 2 passed / 1 failed / 1 blocked; case verdicts A-01 failed, A-02 passed, A-03 passed, A-04 blocked",
+      "verdict": "consistent"
+    },
+    "mobile-qa": {
+      "raw": {
+        "planned": 4,
+        "done": 4,
+        "passed": 3,
+        "failed": 0,
+        "blocked": 1
+      },
+      "report": "4 cases, 3 passed / 0 failed / 1 blocked; M-01..M-04 statuses passed, passed, passed, blocked",
+      "verdict": "consistent internally; note the plan matrix defined only M-01, mobile-qa expanded it to M-01..M-04 inside its own report and raw JSON (documented and self-consistent, but the plan was not updated)"
+    },
+    "progressFiles": {
+      "automation-qa": "3/3/2/1/0 matches its report",
+      "functional-qa": "6/6/6/0/0 matches",
+      "api-qa": "4/4/2/1/1 matches",
+      "mobile-qa": "4/4/3/0/1 matches"
+    }
+  },
+  "newDefects": [
+    {
+      "id": "R-D1",
+      "kind": "qa-documentation",
+      "severity": "low",
+      "summary": "functional-qa F-01 omits test_unsupported_architecture_does_not_fall_back_or_create_candidate and reports 4 ok instead of 5 passed",
+      "owner": "qa-manager / functional-qa",
+      "filed": false,
+      "reasonNotFiled": "GitHub issues are disabled on Herbertph/redrock (HTTP 410) and the cycle instruction is to file no issues; recorded here and in the report"
+    }
+  ],
+  "previouslyKnownDefectsStillOpen": [
+    {
+      "id": "D1",
+      "owner": "automation-qa raw (product naming gate)",
+      "status": "reproduced on this commit: test_polystrata_names.Names.test_nothing_is_left_to_rename failed in all 3 runs",
+      "filed": false
+    },
+    {
+      "id": "DEF-01",
+      "owner": "api-qa",
+      "status": "docs/BACKENDS.md protocol gap; not re-tested by regression cases, unchanged",
+      "filed": false
+    },
+    {
+      "id": "DEF-02",
+      "owner": "api-qa",
+      "status": "docs/BACKENDS.md documents an absent install/CLI/api surface; unchanged",
+      "filed": false
+    }
+  ],
+  "issueFiling": {
+    "attempted": false,
+    "reason": "cycle instruction from qa-manager: file no issues; repository has issues disabled (HTTP 410)"
+  }
+}
